@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BikeHub - Digital Card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/0ebaa9ba-d581-4517-975a-b07ecc2d3c65.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #0d1117;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #161b22;
+      border: 2px solid #30363d;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      color: #facc15;
+      font-weight: bold;
+      height: 24px;
+      margin-bottom: 1rem;
+    }
+
+    .info {
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .info p {
+      margin-bottom: 0.3rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      font-size: 1.4rem;
+      margin: 1rem 0;
+    }
+
+    .socials a {
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .socials a:hover {
+      color: #facc15;
+      transform: scale(1.2);
+    }
+
+    .buttons {
+      margin-top: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #facc15;
+      color: #000;
+      padding: 0.6rem 1rem;
+      margin: 0.3rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffdb4d;
+    }
+
+    .footer {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/7436/7436023.png" class="logo" alt="BikeHub Logo" />
+    <h1>SMR Motors</h1>
+    <div class="tagline" id="tagline"></div>
+
+    <div class="info">
+      <p><i class="fa-solid fa-earth-americas"></i> Veeranam Rd, Ganapathy Nagar, Kelambakkam, Tamil Nadu</p>
+      <p><i class="fa-solid fa-phone"></i> +91 7305843008</p>
+    </div>
+
+    <div class="socials">
+      <!-- OLX Link -->
+      <a href="https://www.olx.in/profile/255594163" target="_blank">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>
+      
+      <!-- WhatsApp -->
+      <a href="https://wa.me/917305843008?text=Hi%2C%20I%27m%20interested%20in%20your%20bike%20listing" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      
+      <!-- Google Maps -->
+      <a href="https://maps.app.goo.gl/zSayzrAq6b7xztcZ8" target="_blank">
+        <i class="fa-solid fa-location-dot"></i>
+      </a>
+    </div>
+
+
+    <div class="buttons">
+      <a href="#" class="btn" onclick="downloadVCard()">Download vCard</a>
+    </div>
+
+    <div class="footer">© 2025 SMR Motors</div>
+  </div>
+
+  <script>
+    const taglines = [
+      "Affordable Rides",
+      "Certified Pre-Owned Bikes",
+      "Tested & Trusted",
+      "Ride Today, Pay Easy"
+    ];
+    let idx = 0, charIdx = 0, isDeleting = false;
+    const tagEl = document.getElementById("tagline");
+
+    function typeEffect() {
+      const current = taglines[idx];
+      if (isDeleting) {
+        tagEl.textContent = current.substring(0, charIdx--);
+      } else {
+        tagEl.textContent = current.substring(0, charIdx++);
+      }
+
+      if (!isDeleting && charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1000);
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        idx = (idx + 1) % taglines.length;
+        setTimeout(typeEffect, 300);
+      } else {
+        setTimeout(typeEffect, isDeleting ? 50 : 100);
+      }
+    }
+
+    typeEffect();
+
+    function downloadVCard() {
+      const vcardData = `
+BEGIN : VCARD
+VERSION : 1.0
+SHOP NAME : SMR Motors
+TEL : +917305843008
+EMAIL : praveenmuthu9500@gmail.com
+ADR : Veeranam Rd, Ganapathy Nagar, Kelambakkam, Tamil Nadu 603103
+END : VCARD
+      `.trim();
+
+      const blob = new Blob([vcardData], { type: 'text/vcard' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'BikeHub.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
